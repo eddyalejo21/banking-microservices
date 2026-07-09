@@ -1,0 +1,96 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: banking-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      TZ: America/Guayaquil
+    ports:
+      - "5432:5432"
+    volumes:
+      - banking_postgres_data:/var/lib/postgresql/data
+      - ./BaseDatos.sql:/docker-entrypoint-initdb.d/BaseDatos.sql
+    networks:
+      - banking-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: banking-rabbitmq
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: banking
+      RABBITMQ_DEFAULT_PASS: banking_pass
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    networks:
+      - banking-network
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  ms-client-person:
+    build:
+      context: ./ms-client-person
+      dockerfile: Dockerfile
+    container_name: ms-client-person
+    restart: unless-stopped
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/banking_clients
+      DB_USERNAME: banking_user
+      DB_PASSWORD: banking_pass
+      JPA_DDL_AUTO: update
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: 5672
+      RABBITMQ_USERNAME: banking
+      RABBITMQ_PASSWORD: banking_pass
+    ports:
+      - "8081:8081"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - banking-network
+
+  ms-account-movement:
+    build:
+      context: ./ms-account-movement
+      dockerfile: Dockerfile
+    container_name: ms-account-movement
+    restart: unless-stopped
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/banking_accounts
+      DB_USERNAME: banking_user
+      DB_PASSWORD: banking_pass
+      JPA_DDL_AUTO: update
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: 5672
+      RABBITMQ_USERNAME: banking
+      RABBITMQ_PASSWORD: banking_pass
+    ports:
+      - "8082:8082"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - banking-network
+
+volumes:
+  banking_postgres_data:
+
+networks:
+  banking-network:
+    driver: bridge

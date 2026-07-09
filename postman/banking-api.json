@@ -1,0 +1,404 @@
+{
+  "info": {
+    "name": "Banking Microservices API",
+    "_postman_id": "8b3b3ac9-5b36-4f5a-91ad-banking-microservices",
+    "description": "Colección Postman para validar los microservicios de clientes, cuentas, movimientos y reportes.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "clientPersonBaseUrl",
+      "value": "http://localhost:8081/api"
+    },
+    {
+      "key": "accountMovementBaseUrl",
+      "value": "http://localhost:8082/api"
+    },
+    {
+      "key": "clientId",
+      "value": ""
+    },
+    {
+      "key": "accountId",
+      "value": ""
+    },
+    {
+      "key": "movementId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Clientes",
+      "item": [
+        {
+          "name": "Crear cliente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201 Created', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "const json = pm.response.json();",
+                  "if (json.clientId) {",
+                  "    pm.collectionVariables.set('clientId', json.clientId);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Ibis Almeida\",\n  \"gender\": \"Femenino\",\n  \"age\": 26,\n  \"identification\": \"1750837501\",\n  \"address\": \"OE1 Calzado\",\n  \"phone\": \"098254785\",\n  \"password\": \"1234\",\n  \"active\": true\n}"
+            },
+            "url": {
+              "raw": "{{clientPersonBaseUrl}}/clientes",
+              "host": [
+                "{{clientPersonBaseUrl}}"
+              ],
+              "path": [
+                "clientes"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Listar clientes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{clientPersonBaseUrl}}/clientes",
+              "host": [
+                "{{clientPersonBaseUrl}}"
+              ],
+              "path": [
+                "clientes"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Buscar cliente por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{clientPersonBaseUrl}}/clientes/{{clientId}}",
+              "host": [
+                "{{clientPersonBaseUrl}}"
+              ],
+              "path": [
+                "clientes",
+                "{{clientId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Actualizar cliente",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Ibis Almeida Actualizada\",\n  \"gender\": \"Femenino\",\n  \"age\": 27,\n  \"identification\": \"1750837501\",\n  \"address\": \"OE1 Calzado\",\n  \"phone\": \"098254785\",\n  \"active\": true\n}"
+            },
+            "url": {
+              "raw": "{{clientPersonBaseUrl}}/clientes/{{clientId}}",
+              "host": [
+                "{{clientPersonBaseUrl}}"
+              ],
+              "path": [
+                "clientes",
+                "{{clientId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Eliminar cliente",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{clientPersonBaseUrl}}/clientes/{{clientId}}",
+              "host": [
+                "{{clientPersonBaseUrl}}"
+              ],
+              "path": [
+                "clientes",
+                "{{clientId}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cuentas",
+      "item": [
+        {
+          "name": "Crear cuenta",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201 Created', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "const json = pm.response.json();",
+                  "if (json.accountId) {",
+                  "    pm.collectionVariables.set('accountId', json.accountId);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"accountNumber\": \"242025\",\n  \"accountType\": \"AHORRO\",\n  \"initialBalance\": 5000.0,\n  \"active\": true,\n  \"clientId\": \"{{clientId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{accountMovementBaseUrl}}/cuentas",
+              "host": [
+                "{{accountMovementBaseUrl}}"
+              ],
+              "path": [
+                "cuentas"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Listar cuentas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{accountMovementBaseUrl}}/cuentas",
+              "host": [
+                "{{accountMovementBaseUrl}}"
+              ],
+              "path": [
+                "cuentas"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Buscar cuenta por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{accountMovementBaseUrl}}/cuentas/{{accountId}}",
+              "host": [
+                "{{accountMovementBaseUrl}}"
+              ],
+              "path": [
+                "cuentas",
+                "{{accountId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Actualizar cuenta",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"accountType\": \"AHORRO\",\n  \"active\": true,\n  \"clientId\": \"{{clientId}}\",\n  \"clientName\": \"Ibis Almeida Actualizada\"\n}"
+            },
+            "url": {
+              "raw": "{{accountMovementBaseUrl}}/cuentas/{{accountId}}",
+              "host": [
+                "{{accountMovementBaseUrl}}"
+              ],
+              "path": [
+                "cuentas",
+                "{{accountId}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Movimientos",
+      "item": [
+        {
+          "name": "Crear movimiento - retiro válido",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201 Created', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "const json = pm.response.json();",
+                  "if (json.movementId) {",
+                  "    pm.collectionVariables.set('movementId', json.movementId);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"accountId\": \"{{accountId}}\",\n  \"movementDate\": \"2026-07-09T10:00:00\",\n  \"movementType\": \"RETIRO\",\n  \"value\": -575.0\n}"
+            },
+            "url": {
+              "raw": "{{accountMovementBaseUrl}}/movimientos",
+              "host": [
+                "{{accountMovementBaseUrl}}"
+              ],
+              "path": [
+                "movimientos"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Crear movimiento - saldo no disponible",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"accountId\": \"{{accountId}}\",\n  \"movementDate\": \"2026-07-09T11:00:00\",\n  \"movementType\": \"RETIRO\",\n  \"value\": -999999.0\n}"
+            },
+            "url": {
+              "raw": "{{accountMovementBaseUrl}}/movimientos",
+              "host": [
+                "{{accountMovementBaseUrl}}"
+              ],
+              "path": [
+                "movimientos"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Listar movimientos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{accountMovementBaseUrl}}/movimientos",
+              "host": [
+                "{{accountMovementBaseUrl}}"
+              ],
+              "path": [
+                "movimientos"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Buscar movimiento por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{accountMovementBaseUrl}}/movimientos/{{movementId}}",
+              "host": [
+                "{{accountMovementBaseUrl}}"
+              ],
+              "path": [
+                "movimientos",
+                "{{movementId}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reportes",
+      "item": [
+        {
+          "name": "Estado de cuenta",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{accountMovementBaseUrl}}/reportes?clientId={{clientId}}&startDate=2026-07-01&endDate=2026-07-31",
+              "host": [
+                "{{accountMovementBaseUrl}}"
+              ],
+              "path": [
+                "reportes"
+              ],
+              "query": [
+                {
+                  "key": "clientId",
+                  "value": "{{clientId}}"
+                },
+                {
+                  "key": "startDate",
+                  "value": "2026-07-01"
+                },
+                {
+                  "key": "endDate",
+                  "value": "2026-07-31"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
