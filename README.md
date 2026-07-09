@@ -552,6 +552,6 @@ El archivo requerido `BaseDatos.sql` se encuentra en la raíz del proyecto y se 
 La colección Postman se encuentra en:
 
 ```text
-postman/banking-api.postman_collection.json
+postman/banking-api.json
 ```
 
